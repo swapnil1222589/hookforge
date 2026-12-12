@@ -1,8 +1,23 @@
+<div align="center">
+
 # HookForge
 
 **Receive. Inspect. Verify. Retry. Replay.**
 
-HookForge is an open-source webhook reliability and developer infrastructure platform built with Python 3.12+, FastAPI, PostgreSQL, Redis/ARQ, and Vue 3 + TypeScript.
+An open-source webhook reliability and developer infrastructure platform built with FastAPI, PostgreSQL, Redis/ARQ, and Vue 3.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9.svg?style=for-the-badge)](LICENSE)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776ab.svg?style=for-the-badge&logo=python&logoColor=white)](backend/pyproject.toml)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688.svg?style=for-the-badge&logo=fastapi&logoColor=white)](backend/app/main.py)
+[![Vue 3](https://img.shields.io/badge/Vue-3.5-42b883.svg?style=for-the-badge&logo=vuedotjs&logoColor=white)](frontend/package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6.svg?style=for-the-badge&logo=typescript&logoColor=white)](frontend/tsconfig.json)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8.svg?style=for-the-badge&logo=tailwindcss&logoColor=white)](frontend/src/assets/main.css)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169e1.svg?style=for-the-badge&logo=postgresql&logoColor=white)](docker-compose.yml)
+[![Redis](https://img.shields.io/badge/Redis-7_+_ARQ-dc382d.svg?style=for-the-badge&logo=redis&logoColor=white)](backend/app/workers/worker.py)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ed.svg?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.yml)
+[![Security: HMAC + SSRF Guard](https://img.shields.io/badge/Security-HMAC--SHA256_%7C_SSRF_Guard-10b981.svg?style=for-the-badge)](docs/SECURITY.md)
+
+</div>
 
 ---
 
@@ -16,7 +31,27 @@ HookForge is an open-source webhook reliability and developer infrastructure pla
 - **Event Replay Console**: Replay any verified event to its original endpoint or another workspace endpoint with full audit logging and attempt comparison.
 - **Developer Tools**: Ready-to-use signed cURL generator and live test webhook runner.
 - **Workspace RBAC & API Keys**: Multi-workspace isolation with `owner`, `admin`, `developer`, and `viewer` roles, JWT refresh-token rotation + reuse detection, Argon2id password hashing, and scoped `X-API-Key` credentials.
-- **Analytics Dashboard**: Database-backed success/failure rates, latency, retry frequency, HTTP response distributions, and time-series charts via Apache ECharts.
+- **Analytics Dashboard**: Database-backed success/failure rates, latency, retry frequency, HTTP response distributions, and time-series charts via Apache ECharts, with full **Dark Navy** and **Light Mode** themes.
+
+---
+
+## Screenshots
+
+### Overview Dashboard (Dark Navy & Light Mode)
+
+| Dark Navy Theme | Light Mode Theme |
+| :---: | :---: |
+| ![HookForge Overview Dark](docs/images/overview.png) | ![HookForge Overview Light](docs/images/overview-light.png) |
+
+### Developer Tools, Event Inspector & Analytics
+
+| Signed cURL & Live Test Runner | Event Payload & Sanitized Headers |
+| :---: | :---: |
+| ![Signed cURL & Live Test](docs/images/endpoints-curl.png) | ![Event Inspector](docs/images/event-inspector.png) |
+
+| Analytics & Response Distribution |
+| :---: |
+| ![Analytics Dashboard](docs/images/analytics.png) |
 
 ---
 
@@ -40,17 +75,13 @@ flowchart LR
 
 - **Backend**: Python 3.12+, FastAPI, Pydantic v2, SQLAlchemy 2 (async), Alembic, PostgreSQL (`asyncpg`), Redis + ARQ, PyJWT, `argon2-cffi`, `cryptography`, HTTPX
 - **Frontend**: Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, Axios, Apache ECharts (`vue-echarts`), Lucide Icons
-- **Infrastructure & QA**: Docker, Docker Compose, Nginx, GitHub Actions, Pytest, Ruff, Vitest, Playwright
+- **Infrastructure & QA**: Docker, Docker Compose, Nginx, Pytest, Ruff, Vitest, Playwright
 
 ---
 
 ## Quick Start with Docker Compose
 
-1. Copy the example environment file and replace placeholder secrets:
-
-```bash
-cp .env.example .env
-```
+1. Create a `.env` file in the repository root with your database and cryptographic keys (see [Environment Variables](#environment-variables) below).
 
 2. Build and start all services (`postgres`, `redis`, `backend`, `worker`, `frontend`, `nginx`):
 
@@ -86,7 +117,7 @@ cd backend
 arq app.workers.worker.WorkerSettings
 ```
 
-> For local development without Redis, set `WORKER_INLINE_FALLBACK=true` in `.env` so deliveries execute inline during ingestion/replay.
+> For local development without Redis, set `WORKER_INLINE_FALLBACK=true` so deliveries execute inline during ingestion and replay.
 
 ### Frontend
 
@@ -96,19 +127,17 @@ npm install
 npm run dev
 ```
 
-Vite serves the frontend on `http://localhost:5173` and proxies `/api` and `/health` to `http://127.0.0.1:8000`.
+Vite serves the frontend on `http://localhost:5173` and proxies `/api`, `/health`, `/docs`, `/redoc`, and `/openapi.json` to `http://127.0.0.1:8000`.
 
 ---
 
 ## Environment Variables
 
-See [`.env.example`](.env.example) for the complete list:
-
-| Variable | Description | Default |
+| Variable | Description | Example / Default |
 |---|---|---|
-| `JWT_SECRET_KEY` | Secret used to sign JWT access tokens | Dev placeholder (must change) |
-| `SECRET_ENCRYPTION_KEY` | 32-byte URL-safe base64 Fernet key wrapping per-secret AES-256-GCM DEKs | Dev placeholder (must change) |
-| `DATABASE_URL` | Async SQLAlchemy connection string | `sqlite+aiosqlite:///./hookforge.db` (dev) / PostgreSQL in Compose |
+| `JWT_SECRET_KEY` | Secret used to sign JWT access tokens | Generate with `secrets.token_urlsafe(48)` |
+| `SECRET_ENCRYPTION_KEY` | 32-byte URL-safe base64 Fernet key wrapping per-secret AES-256-GCM DEKs | Generate with `Fernet.generate_key()` |
+| `DATABASE_URL` | Async SQLAlchemy connection string | `postgresql+asyncpg://hookforge:...@postgres:5432/hookforge` |
 | `REDIS_URL` | Redis DSN for ARQ worker queue | `redis://redis:6379/0` |
 | `WORKER_INLINE_FALLBACK` | Execute deliveries inline when Redis is unavailable | `false` |
 | `MAX_INGEST_PAYLOAD_BYTES` | Maximum incoming webhook body size | `1048576` (1 MiB) |
@@ -170,15 +199,8 @@ With backend and frontend running locally:
 
 ```bash
 cd frontend
-npx playwright install chromium
 npm run test:e2e
 ```
-
----
-
-## Screenshots
-
-> Add screenshots of the Overview, Endpoints/cURL modal, Event Inspector, Replay Console, and Analytics dashboard in `docs/images/` before tagging a public release.
 
 ---
 
