@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --hf-canvas: #050914;
+    --hf-sidebar: rgba(8, 13, 28, 0.96);
+    --hf-header: rgba(8, 13, 28, 0.84);
+    --hf-card: linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.88) 0%,
+      rgba(17, 24, 39, 0.72) 55%,
+      rgba(49, 46, 129, 0.22) 100%
+    );
+    --hf-card-solid: #0c1326;
+    --hf-elevated: rgba(15, 23, 42, 0.65);
+    --hf-input: rgba(10, 16, 32, 0.92);
+    --hf-code-bg: #040812;
+    --hf-code-text: #a5f3fc;
+    --hf-text: #f8fafc;
+    --hf-text-secondary: #cbd5e1;
+    --hf-text-muted: #94a3b8;
+    --hf-border: rgba(148, 163, 184, 0.16);
+    --hf-border-strong: rgba(56, 189, 248, 0.24);
+    --hf-hover: rgba(30, 41, 59, 0.55);
+    --hf-shadow: 0 16px 36px -14px rgba(2, 6, 23, 0.8);
+    color-scheme: dark;
+  }
+
+  html.light {
+    --hf-canvas: #f3f6fb;
+    --hf-sidebar: rgba(255, 255, 255, 0.96);
+    --hf-header: rgba(255, 255, 255, 0.88);
+    --hf-card: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.98) 0%,
+      rgba(248, 250, 252, 0.96) 100%
+    );
+    --hf-card-solid: #ffffff;
+    --hf-elevated: #f8fafc;
+    --hf-input: #ffffff;
+    --hf-code-bg: #0f172a;
+    --hf-code-text: #e0f2fe;
+    --hf-text: #0f172a;
+    --hf-text-secondary: #334155;
+    --hf-text-muted: #64748b;
+    --hf-border: rgba(15, 23, 42, 0.1);
+    --hf-border-strong: rgba(37, 99, 235, 0.22);
+    --hf-hover: rgba(241, 245, 249, 0.95);
+    --hf-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.08);
+    color-scheme: light;
+  }
+
+  html {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    background-color: var(--hf-canvas);
+    color: var(--hf-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+.bg-mesh {
+  background-color: var(--hf-canvas);
+  background-image:
+    radial-gradient(at 12% 8%, rgba(37, 99, 235, 0.16) 0px, transparent 48%),
+    radial-gradient(at 88% 6%, rgba(6, 182, 212, 0.14) 0px, transparent 44%),
+    radial-gradient(at 60% 90%, rgba(139, 92, 246, 0.12) 0px, transparent 50%);
+}
+
+html.light .bg-mesh {
+  background-color: var(--hf-canvas);
+  background-image:
+    radial-gradient(at 12% 8%, rgba(37, 99, 235, 0.07) 0px, transparent 48%),
+    radial-gradient(at 88% 6%, rgba(6, 182, 212, 0.07) 0px, transparent 44%),
+    radial-gradient(at 60% 90%, rgba(139, 92, 246, 0.05) 0px, transparent 50%);
+}
+
+.glass-card {
+  background: var(--hf-card);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--hf-border-strong);
+  box-shadow: var(--hf-shadow);
+  color: var(--hf-text);
+}
+
+.hf-surface {
+  background-color: var(--hf-elevated);
+  border: 1px solid var(--hf-border);
+}
+
+.hf-modal {
+  background-color: var(--hf-card-solid);
+  border: 1px solid var(--hf-border-strong);
+  box-shadow: 0 24px 48px -16px rgba(2, 6, 23, 0.55);
+  color: var(--hf-text);
+}
+
+.hf-input {
+  background-color: var(--hf-input);
+  border: 1px solid var(--hf-border);
+  color: var(--hf-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hf-input::placeholder {
+  color: var(--hf-text-muted);
+}
+
+.hf-input:focus {
+  outline: none;
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.16);
+}
+
+.hf-btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.45);
+  transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hf-btn-primary:hover:not(:disabled) {
+  opacity: 0.95;
+  box-shadow: 0 10px 24px -6px rgba(6, 182, 212, 0.5);
+}
+
+.hf-btn-secondary {
+  background-color: var(--hf-elevated);
+  border: 1px solid var(--hf-border);
+  color: var(--hf-text-secondary);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.hf-btn-secondary:hover:not(:disabled) {
+  background-color: var(--hf-hover);
+  border-color: var(--hf-border-strong);
+  color: var(--hf-text);
+}
+
+.hf-row-hover:hover {
+  background-color: var(--hf-hover);
+}
