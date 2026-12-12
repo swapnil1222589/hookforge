@@ -5,6 +5,7 @@ import {
   Check,
   Copy,
   KeyRound,
+  Pencil,
   Play,
   Plus,
   RefreshCw,
@@ -30,7 +31,8 @@ const toastStore = useToastStore();
 
 const endpoints = ref<Endpoint[]>([]);
 const loading = ref(false);
-const showCreateModal = ref(false);
+const showEndpointModal = ref(false);
+const editingEndpoint = ref<Endpoint | null>(null);
 const revealedSecret = ref<string | null>(null);
 const secretCopied = ref(false);
 
@@ -65,27 +67,59 @@ async function loadEndpoints() {
   }
 }
 
-async function createEndpoint() {
+function openCreateModal() {
+  editingEndpoint.value = null;
+  formName.value = "";
+  formDescription.value = "";
+  formDestination.value = "";
+  formRequireTs.value = false;
+  formMaxRetries.value = 5;
+  showEndpointModal.value = true;
+}
+
+function openEditModal(ep: Endpoint) {
+  editingEndpoint.value = ep;
+  formName.value = ep.name;
+  formDescription.value = ep.description || "";
+  formDestination.value = ep.destination_url || "";
+  formRequireTs.value = ep.require_timestamp;
+  formMaxRetries.value = ep.max_retries;
+  showEndpointModal.value = true;
+}
+
+async function saveEndpoint() {
   const ws = workspaceStore.activeWorkspace;
   if (!ws) return;
   try {
-    const { data } = await apiClient.post<EndpointCreateResponse>("/endpoints", {
-      workspace_id: ws.id,
-      name: formName.value,
-      description: formDescription.value || null,
-      destination_url: formDestination.value || null,
-      require_timestamp: formRequireTs.value,
-      max_retries: formMaxRetries.value,
-    });
-    revealedSecret.value = data.signing_secret;
-    showCreateModal.value = false;
-    formName.value = "";
-    formDescription.value = "";
-    formDestination.value = "";
-    toastStore.success("Endpoint created", "Copy your signing secret now—it will not be shown again.");
+    if (editingEndpoint.value) {
+      await apiClient.patch(`/endpoints/${editingEndpoint.value.id}`, {
+        name: formName.value,
+        description: formDescription.value || null,
+        destination_url: formDestination.value || null,
+        require_timestamp: formRequireTs.value,
+        max_retries: formMaxRetries.value,
+      });
+      toastStore.success("Endpoint updated");
+    } else {
+      const { data } = await apiClient.post<EndpointCreateResponse>("/endpoints", {
+        workspace_id: ws.id,
+        name: formName.value,
+        description: formDescription.value || null,
+        destination_url: formDestination.value || null,
+        require_timestamp: formRequireTs.value,
+        max_retries: formMaxRetries.value,
+      });
+      revealedSecret.value = data.signing_secret;
+      toastStore.success("Endpoint created", "Copy your signing secret now—it will not be shown again.");
+    }
+    showEndpointModal.value = false;
+    editingEndpoint.value = null;
     await loadEndpoints();
   } catch (err) {
-    toastStore.error("Could not create endpoint", extractErrorMessage(err));
+    toastStore.error(
+      editingEndpoint.value ? "Could not update endpoint" : "Could not create endpoint",
+      extractErrorMessage(err),
+    );
   }
 }
 
@@ -205,7 +239,7 @@ onMounted(loadEndpoints);
       <button
         type="button"
         class="hf-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
-        @click="showCreateModal = true"
+        @click="openCreateModal"
       >
         <Plus class="h-4 w-4" />
         New Endpoint
@@ -225,7 +259,7 @@ onMounted(loadEndpoints);
         <button
           type="button"
           class="hf-btn-primary rounded-xl px-4 py-2 text-sm font-semibold"
-          @click="showCreateModal = true"
+          @click="openCreateModal"
         >
           Create Endpoint
         </button>
@@ -295,6 +329,14 @@ onMounted(loadEndpoints);
             <button
               type="button"
               class="hf-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium"
+              @click="openEditModal(ep)"
+            >
+              <Pencil class="h-3.5 w-3.5" />
+              Edit
+            </button>
+            <button
+              type="button"
+              class="hf-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium"
               @click="rotateTarget = ep"
             >
               <KeyRound class="h-3.5 w-3.5" />
@@ -320,14 +362,16 @@ onMounted(loadEndpoints);
       </div>
     </div>
 
-    <!-- Create Endpoint Modal -->
+    <!-- Create / Edit Endpoint Modal -->
     <Teleport to="body">
       <div
-        v-if="showCreateModal"
+        v-if="showEndpointModal"
         class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
       >
-        <form class="hf-modal w-full max-w-lg rounded-2xl p-6" @submit.prevent="createEndpoint">
-          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">Create Webhook Endpoint</h3>
+        <form class="hf-modal w-full max-w-lg rounded-2xl p-6" @submit.prevent="saveEndpoint">
+          <h3 class="text-lg font-semibold text-slate-900 dark:text-white">
+            {{ editingEndpoint ? "Edit Webhook Endpoint" : "Create Webhook Endpoint" }}
+          </h3>
           <div class="mt-4 space-y-4">
             <div>
               <label class="block text-xs font-medium text-slate-700 dark:text-slate-300">Endpoint Name</label>
@@ -383,7 +427,7 @@ onMounted(loadEndpoints);
             <button
               type="button"
               class="hf-btn-secondary rounded-xl px-4 py-2 text-sm font-medium"
-              @click="showCreateModal = false"
+              @click="showEndpointModal = false"
             >
               Cancel
             </button>
@@ -391,7 +435,7 @@ onMounted(loadEndpoints);
               type="submit"
               class="hf-btn-primary rounded-xl px-4 py-2 text-sm font-semibold"
             >
-              Create Endpoint
+              {{ editingEndpoint ? "Save Changes" : "Create Endpoint" }}
             </button>
           </div>
         </form>
