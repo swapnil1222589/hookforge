@@ -9,6 +9,7 @@ import StatusBadge from "@/components/ui/StatusBadge.vue";
 import EmptyState from "@/components/ui/EmptyState.vue";
 import PaginationBar from "@/components/ui/PaginationBar.vue";
 import JsonViewer from "@/components/ui/JsonViewer.vue";
+import { formatLocalDateTime } from "@/utils/date";
 
 const workspaceStore = useWorkspaceStore();
 const toastStore = useToastStore();
@@ -146,7 +147,7 @@ onMounted(loadDeliveries);
                   {{ d.is_replay ? "Replay" : "Initial" }}
                 </span>
               </td>
-              <td class="py-3 pr-4 text-slate-500 dark:text-slate-400">{{ new Date(d.updated_at).toLocaleString() }}</td>
+              <td class="py-3 pr-4 text-slate-500 dark:text-slate-400">{{ formatLocalDateTime(d.updated_at) }}</td>
               <td class="py-3 text-right">
                 <div class="inline-flex items-center gap-2">
                   <button
@@ -221,7 +222,7 @@ onMounted(loadDeliveries);
                   </span>
                 </span>
                 <span class="font-mono text-slate-500 dark:text-slate-400">
-                  {{ att.duration_ms }} ms · {{ new Date(att.attempted_at).toLocaleString() }}
+                  {{ att.duration_ms }} ms · {{ formatLocalDateTime(att.attempted_at) }}
                 </span>
               </div>
               <p v-if="att.error_message" class="mt-1.5 text-rose-600 dark:text-rose-300">{{ att.error_message }}</p>

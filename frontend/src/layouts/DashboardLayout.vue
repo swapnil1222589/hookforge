@@ -29,6 +29,7 @@ import { useWorkspaceStore } from "@/stores/workspace";
 import { useToastStore } from "@/stores/toast";
 import { useTheme } from "@/composables/useTheme";
 import { apiClient, extractErrorMessage } from "@/services/api";
+import { formatLocalDateTime } from "@/utils/date";
 
 const route = useRoute();
 const router = useRouter();
@@ -322,7 +323,7 @@ onBeforeUnmount(() => {
                 >
                   <p class="font-medium text-rose-700 dark:text-rose-200">{{ err.error }}</p>
                   <p class="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                    {{ new Date(err.occurred_at).toLocaleString() }}
+                    {{ formatLocalDateTime(err.occurred_at) }}
                   </p>
                 </li>
               </ul>

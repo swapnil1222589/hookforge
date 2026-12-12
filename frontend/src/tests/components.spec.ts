@@ -7,6 +7,7 @@ import JsonViewer from "@/components/ui/JsonViewer.vue";
 import DashboardLayout from "@/layouts/DashboardLayout.vue";
 import { useAuthStore } from "@/stores/auth";
 import { useWorkspaceStore } from "@/stores/workspace";
+import { parseUtcDate } from "@/utils/date";
 
 describe("UI Components", () => {
   beforeEach(() => {
@@ -96,5 +97,11 @@ describe("UI Components", () => {
     const themeBtn = wrapper.find('button[aria-label="Toggle theme"]');
     await themeBtn.trigger("click");
     expect(document.documentElement.classList.contains("light")).toBe(true);
+  });
+
+  it("parses naive ISO timestamps as UTC", () => {
+    const naive = parseUtcDate("2026-12-12T05:52:38");
+    const explicit = parseUtcDate("2026-12-12T05:52:38Z");
+    expect(naive.getTime()).toBe(explicit.getTime());
   });
 });

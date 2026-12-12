@@ -21,6 +21,7 @@ import { useWorkspaceStore } from "@/stores/workspace";
 import { useTheme } from "@/composables/useTheme";
 import type { AnalyticsOverview, Endpoint, WebhookEvent } from "@/types/api";
 import StatusBadge from "@/components/ui/StatusBadge.vue";
+import { formatLocalDateTime, formatLocalTime } from "@/utils/date";
 
 use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, LegendComponent]);
 
@@ -290,7 +291,7 @@ onMounted(loadOverview);
                   <StatusBadge :status="ev.delivery_status" />
                 </td>
                 <td class="py-2.5 text-slate-500 dark:text-slate-400">
-                  {{ new Date(ev.received_at).toLocaleTimeString() }}
+                  {{ formatLocalTime(ev.received_at) }}
                 </td>
               </tr>
             </tbody>
@@ -320,7 +321,7 @@ onMounted(loadOverview);
                 HTTP {{ errItem.http_status ?? "ERR" }}
               </span>
               <span class="text-slate-500 dark:text-slate-400">
-                {{ new Date(errItem.occurred_at).toLocaleString() }}
+                {{ formatLocalDateTime(errItem.occurred_at) }}
               </span>
             </div>
             <p class="mt-1 text-slate-800 dark:text-slate-200">{{ errItem.error }}</p>

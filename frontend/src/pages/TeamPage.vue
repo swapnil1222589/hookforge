@@ -6,6 +6,7 @@ import { useWorkspaceStore } from "@/stores/workspace";
 import { useToastStore } from "@/stores/toast";
 import type { AuditLog, WorkspaceMember } from "@/types/api";
 import ConfirmDialog from "@/components/ui/ConfirmDialog.vue";
+import { formatLocalDate, formatLocalDateTime } from "@/utils/date";
 
 const workspaceStore = useWorkspaceStore();
 const toastStore = useToastStore();
@@ -143,7 +144,7 @@ onMounted(loadTeam);
                 <option value="admin">admin</option>
               </select>
             </td>
-            <td class="py-3 text-slate-500 dark:text-slate-400">{{ new Date(m.created_at).toLocaleDateString() }}</td>
+            <td class="py-3 text-slate-500 dark:text-slate-400">{{ formatLocalDate(m.created_at) }}</td>
             <td class="py-3 text-right">
               <button
                 v-if="m.role !== 'owner'"
@@ -174,7 +175,7 @@ onMounted(loadTeam);
             <span class="font-mono font-semibold text-blue-600 dark:text-cyan-300">{{ log.action }}</span>
             <span class="ml-2 text-slate-500 dark:text-slate-400">{{ log.resource_type }} {{ log.resource_id || "" }}</span>
           </div>
-          <span class="text-slate-500">{{ new Date(log.created_at).toLocaleString() }}</span>
+          <span class="text-slate-500">{{ formatLocalDateTime(log.created_at) }}</span>
         </div>
       </div>
     </div>

@@ -10,6 +10,7 @@ import StatusBadge from "@/components/ui/StatusBadge.vue";
 import JsonViewer from "@/components/ui/JsonViewer.vue";
 import EmptyState from "@/components/ui/EmptyState.vue";
 import PaginationBar from "@/components/ui/PaginationBar.vue";
+import { formatLocalDateTime } from "@/utils/date";
 
 const route = useRoute();
 const workspaceStore = useWorkspaceStore();
@@ -195,7 +196,7 @@ onMounted(loadEvents);
               <td class="py-3 pr-4"><StatusBadge :status="ev.processing_status" /></td>
               <td class="py-3 pr-4"><StatusBadge :status="ev.delivery_status" /></td>
               <td class="py-3 pr-4 font-mono text-slate-600 dark:text-slate-400">{{ ev.payload_size_bytes }} B</td>
-              <td class="py-3 pr-4 text-slate-500 dark:text-slate-400">{{ new Date(ev.received_at).toLocaleString() }}</td>
+              <td class="py-3 pr-4 text-slate-500 dark:text-slate-400">{{ formatLocalDateTime(ev.received_at) }}</td>
               <td class="py-3 text-right">
                 <button
                   type="button"
@@ -226,7 +227,7 @@ onMounted(loadEvents);
                 <StatusBadge :status="selectedEvent.delivery_status" />
               </div>
               <p class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">
-                {{ selectedEvent.public_id }} · {{ new Date(selectedEvent.received_at).toLocaleString() }}
+                {{ selectedEvent.public_id }} · {{ formatLocalDateTime(selectedEvent.received_at) }}
               </p>
               <p v-if="selectedEvent.signature_error" class="mt-1 text-xs text-rose-600 dark:text-rose-300">
                 Signature Error: {{ selectedEvent.signature_error }}

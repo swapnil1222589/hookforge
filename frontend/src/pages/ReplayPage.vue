@@ -8,6 +8,7 @@ import type { DeliveryDetail, Endpoint, WebhookEvent, WebhookEventDetail } from 
 import StatusBadge from "@/components/ui/StatusBadge.vue";
 import JsonViewer from "@/components/ui/JsonViewer.vue";
 import EmptyState from "@/components/ui/EmptyState.vue";
+import { formatLocalDateTime } from "@/utils/date";
 
 const workspaceStore = useWorkspaceStore();
 const toastStore = useToastStore();
@@ -204,7 +205,7 @@ onMounted(loadData);
               <p class="mt-1.5 truncate font-mono text-[11px] text-slate-600 dark:text-slate-400">
                 {{ rep.destination_url }}
               </p>
-              <p class="mt-1 text-[11px] text-slate-500">{{ new Date(rep.created_at).toLocaleString() }}</p>
+              <p class="mt-1 text-[11px] text-slate-500">{{ formatLocalDateTime(rep.created_at) }}</p>
             </div>
           </div>
         </div>

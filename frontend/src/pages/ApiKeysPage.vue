@@ -8,6 +8,7 @@ import type { ApiKey, ApiKeyCreateResponse } from "@/types/api";
 import StatusBadge from "@/components/ui/StatusBadge.vue";
 import EmptyState from "@/components/ui/EmptyState.vue";
 import ConfirmDialog from "@/components/ui/ConfirmDialog.vue";
+import { formatLocalDate } from "@/utils/date";
 
 const workspaceStore = useWorkspaceStore();
 const toastStore = useToastStore();
@@ -138,7 +139,7 @@ onMounted(loadKeys);
             <td class="py-3 font-mono text-slate-600 dark:text-slate-300">{{ k.key_prefix }}...</td>
             <td class="py-3 capitalize text-slate-700 dark:text-slate-300">{{ k.role }}</td>
             <td class="py-3"><StatusBadge :status="k.revoked_at ? 'revoked' : 'active'" /></td>
-            <td class="py-3 text-slate-500 dark:text-slate-400">{{ new Date(k.created_at).toLocaleDateString() }}</td>
+            <td class="py-3 text-slate-500 dark:text-slate-400">{{ formatLocalDate(k.created_at) }}</td>
             <td class="py-3 text-right">
               <button
                 v-if="!k.revoked_at"
