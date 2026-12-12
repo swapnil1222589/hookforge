@@ -55,6 +55,7 @@ const timelineOption = computed(() => {
     },
     yAxis: {
       type: "value",
+      minInterval: 1,
       splitLine: { lineStyle: { color: splitColor } },
       axisLabel: { color: labelColor, fontSize: 11 },
     },
@@ -83,6 +84,7 @@ const distOption = computed(() => {
     },
     yAxis: {
       type: "value",
+      minInterval: 1,
       splitLine: { lineStyle: { color: splitColor } },
       axisLabel: { color: labelColor, fontSize: 11 },
     },
@@ -90,6 +92,7 @@ const distOption = computed(() => {
       {
         name: "Attempts",
         type: "bar",
+        barMaxWidth: 52,
         data: dist.map((d) => d.count),
         itemStyle: { color: "#2563eb", borderRadius: [6, 6, 0, 0] },
       },
@@ -150,7 +153,7 @@ onMounted(loadAnalytics);
     </div>
 
     <div class="grid gap-6 lg:grid-cols-2">
-      <div class="glass-card rounded-2xl p-5">
+      <div class="glass-card min-w-0 rounded-2xl p-5">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
           Events & Delivery Outcomes Over Time
         </h2>
@@ -160,10 +163,12 @@ onMounted(loadAnalytics);
         >
           No time-series data in selected range.
         </div>
-        <VChart v-else :option="timelineOption" autoresize class="mt-3 h-72 w-full" />
+        <div v-else class="mt-3 h-72 w-full min-w-0 overflow-hidden">
+          <VChart :option="timelineOption" autoresize class="h-full w-full" />
+        </div>
       </div>
 
-      <div class="glass-card rounded-2xl p-5">
+      <div class="glass-card min-w-0 rounded-2xl p-5">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white">
           HTTP Response Status Distribution
         </h2>
@@ -173,7 +178,9 @@ onMounted(loadAnalytics);
         >
           No delivery attempts recorded yet.
         </div>
-        <VChart v-else :option="distOption" autoresize class="mt-3 h-72 w-full" />
+        <div v-else class="mt-3 h-72 w-full min-w-0 overflow-hidden">
+          <VChart :option="distOption" autoresize class="h-full w-full" />
+        </div>
       </div>
     </div>
 

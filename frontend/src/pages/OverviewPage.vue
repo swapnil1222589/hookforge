@@ -78,6 +78,7 @@ const chartOption = computed(() => {
     },
     yAxis: {
       type: "value",
+      minInterval: 1,
       splitLine: { lineStyle: { color: splitColor } },
       axisLabel: { color: labelColor, fontSize: 11 },
     },
@@ -219,7 +220,7 @@ onMounted(loadOverview);
 
     <!-- Chart + Endpoint Status -->
     <div class="grid gap-6 lg:grid-cols-3">
-      <div class="glass-card rounded-2xl p-5 lg:col-span-2">
+      <div class="glass-card min-w-0 rounded-2xl p-5 lg:col-span-2">
         <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Event Activity (14 Days)</h2>
         <div
           v-if="(analytics?.events_over_time.length ?? 0) === 0"
@@ -227,7 +228,9 @@ onMounted(loadOverview);
         >
           No webhook events recorded in this period yet.
         </div>
-        <VChart v-else :option="chartOption" autoresize class="mt-3 h-72 w-full" />
+        <div v-else class="mt-3 h-72 w-full min-w-0 overflow-hidden">
+          <VChart :option="chartOption" autoresize class="h-full w-full" />
+        </div>
       </div>
 
       <div class="glass-card rounded-2xl p-5">
