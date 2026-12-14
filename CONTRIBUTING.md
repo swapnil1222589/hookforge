@@ -9,7 +9,7 @@ Thank you for contributing to HookForge!
 3. Make focused, well-tested changes following our code quality standards:
    - Python: type-annotated async SQLAlchemy 2 / Pydantic v2, linted with `ruff check app tests`.
    - TypeScript/Vue: strict TypeScript (`npm run typecheck`), Vue 3 `<script setup>`, tested with Vitest (`npm test`).
-4. Never commit `.env` files, real signing secrets, or credentials.
+4. Never commit `.env` files, real signing secrets, or credentials. 
 5. Run all checks before opening a pull request:
    ```bash
    cd backend && ruff check app tests && pytest -v
