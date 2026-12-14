@@ -19,4 +19,4 @@ Thank you for contributing to HookForge!
 
 ## Security Changes
 
-If your change affects authentication, RBAC, cryptography, signature verification, or SSRF protection, please include dedicated regression tests in `backend/tests/test_security_ssrf.py` or `backend/tests/test_auth_workspaces.py`.
+If your change affects authentication, RBAC, cryptography, signature verification, or SSRF protection, please include dedicated regression tests in `backend/tests/test_security_ssrf.py` or `backend/tests/test_auth_workspaces.py`..
