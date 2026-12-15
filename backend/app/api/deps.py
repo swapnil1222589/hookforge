@@ -1,6 +1,6 @@
 """Authentication and workspace RBAC FastAPI dependencies."""
 
-import hashlib
+import hashlib 
 import uuid
 from dataclasses import dataclass
 from datetime import UTC, datetime 
