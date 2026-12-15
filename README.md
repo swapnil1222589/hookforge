@@ -33,7 +33,7 @@ An open-source webhook reliability and developer infrastructure platform built w
 - **Workspace RBAC & API Keys**: Multi-workspace isolation with `owner`, `admin`, `developer`, and `viewer` roles, JWT refresh-token rotation + reuse detection, Argon2id password hashing, and scoped `X-API-Key` credentials.
 - **Analytics Dashboard**: Database-backed success/failure rates, latency, retry frequency, HTTP response distributions, and time-series charts via Apache ECharts, with full **Dark Navy** and **Light Mode** themes.
 
----
+----
 
 ## Screenshots
 
