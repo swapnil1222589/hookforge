@@ -1,6 +1,6 @@
 """Application configuration via environment variables."""
 
-from functools import lru_cache
+from functools import lru_cache 
 from typing import Literal
 
 from pydantic import Field, field_validator
