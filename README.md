@@ -21,7 +21,7 @@ An open-source webhook reliability and developer infrastructure platform built w
 
 ---
 
-## Key Features
+## Key Features 
 
 - **Webhook Endpoint Management**: Generate unique ingestion URLs (`ep_*`), envelope-encrypted signing secrets (`whsec_*`, shown once), secret rotation, per-endpoint retry schedules, and enable/disable controls.
 - **Raw-Byte HMAC-SHA256 Ingestion**: Verifies `X-HookForge-Signature: sha256=<hex_digest>` in constant time over exact raw request bytes without JSON reserialization, with optional `X-HookForge-Timestamp` replay-protection windows.
