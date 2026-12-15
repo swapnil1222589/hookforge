@@ -21,7 +21,7 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI: 
     """Create and configure the FastAPI application."""
     app = FastAPI(
-        title=settings.APP_NAME,
+        title=settings.APP_NAME, 
         version=settings.APP_VERSION,
         description="HookForge — Receive. Inspect. Verify. Retry. Replay.",
         lifespan=lifespan,
