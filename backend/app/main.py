@@ -16,7 +16,7 @@ settings = get_settings()
 async def lifespan(app: FastAPI):
     """Application startup and shutdown lifecycle."""
     yield
-
+ 
 
 def create_app() -> FastAPI: 
     """Create and configure the FastAPI application."""
