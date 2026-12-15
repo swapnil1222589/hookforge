@@ -9,7 +9,7 @@ from app.api.v1.router import api_v1_router
 from app.core.config import get_settings
 from app.middleware.rate_limit import SecurityAndRateLimitMiddleware
 
-settings = get_settings()
+settings = get_settings() 
 
 
 @asynccontextmanager
