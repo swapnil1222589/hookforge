@@ -18,7 +18,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-def create_app() -> FastAPI:
+def create_app() -> FastAPI: 
     """Create and configure the FastAPI application."""
     app = FastAPI(
         title=settings.APP_NAME,
