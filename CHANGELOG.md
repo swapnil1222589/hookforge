@@ -3,7 +3,7 @@
 All notable changes to HookForge will be documented in this file.
 
 ## [0.1.0] - 2026-12-12
-
+ 
 ### Added
 - FastAPI backend with versioned `/api/v1` REST API and OpenAPI documentation.
 - PostgreSQL / SQLAlchemy 2 async relational schema and Alembic migrations (`0001_initial`).
