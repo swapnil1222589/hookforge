@@ -44,7 +44,7 @@ class SecurityAndRateLimitMiddleware(BaseHTTPMiddleware):
         settings = get_settings()
         path = request.url.path
 
-        if not path.startswith("/health/") and settings.ENVIRONMENT != "test":
+        if not path.startswith("/health/") and settings.ENVIRONMENT != "test": 
             client_ip = request.client.host if request.client else "unknown"
             bucket_prefix = "auth" if path.startswith(f"{settings.API_V1_PREFIX}/auth") else "api"
             allowed, retry_after = rate_limiter.allow(f"{bucket_prefix}:{client_ip}")
