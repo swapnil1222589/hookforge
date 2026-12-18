@@ -26,7 +26,7 @@ class InMemoryRateLimiter:
             bucket.popleft()
         if len(bucket) >= self.max_requests:
             retry_after = max(1, int(bucket[0] + self.window_seconds - now))
-            return False, retry_after
+            return False, retry_after 
         bucket.append(now)
         return True, 0
 
