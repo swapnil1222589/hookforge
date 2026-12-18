@@ -13,7 +13,7 @@ from app.core.config import get_settings
 class InMemoryRateLimiter:
     """Sliding-window in-memory rate limiter keyed by client IP and route bucket."""
 
-    def __init__(self, max_requests: int, window_seconds: int = 60) -> None:
+    def __init__(self, max_requests: int, window_seconds: int = 60) -> None: 
         self.max_requests = max_requests
         self.window_seconds = window_seconds
         self._buckets: dict[str, deque[float]] = defaultdict(deque)
