@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  fullyParallel: false,
+  fullyParallel: false, 
   retries: 0,
   use: {
     baseURL: process.env.E2E_BASE_URL || "http://localhost:5173",
