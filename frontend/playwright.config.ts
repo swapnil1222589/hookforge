@@ -8,7 +8,7 @@ export default defineConfig({
     baseURL: process.env.E2E_BASE_URL || "http://localhost:5173", 
     trace: "on-first-retry",
   },
-  projects: [
+  projects: [ 
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
