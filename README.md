@@ -24,7 +24,7 @@ An open-source webhook reliability and developer infrastructure platform built w
 ## Key Features 
 
 - **Webhook Endpoint Management**: Generate unique ingestion URLs (`ep_*`), envelope-encrypted signing secrets (`whsec_*`, shown once), secret rotation, per-endpoint retry schedules, and enable/disable controls.
-- **Raw-Byte HMAC-SHA256 Ingestion**: Verifies `X-HookForge-Signature: sha256=<hex_digest>` in constant time over exact raw request bytes without JSON reserialization, with optional `X-HookForge-Timestamp` replay-protection windows.
+- **Raw-Byte HMAC-SHA256 Ingestion**: Verifies `X-HookForge-Signature: sha256=<hex_digest>` in constant time over exact raw request bytes without JSON  reserialization, with optional `X-HookForge-Timestamp` replay-protection windows.
 - **Event Inspection & Retention**: Persist raw payloads, parsed JSON, and sanitized headers (with sensitive auth headers redacted). Filter by endpoint, status, signature validity, date range, or payload text.
 - **SSRF-Protected Asynchronous Delivery Engine**: Dispatches HTTP POST deliveries via ARQ + Redis workers with IP/DNS validation, DNS-rebinding connection pinning, disabled HTTP redirects, response size limits, and duration tracking.
 - **Configurable Automatic & Manual Retries**: Exponential backoff with jitter (default: `0s, 5s, 30s, 2m, 10m`), retryable status-code filtering, idempotent `RetryJob` records, worker recovery cron sweep, and dead-letter handling.
