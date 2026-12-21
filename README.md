@@ -4,7 +4,7 @@
  
 **Receive. Inspect. Verify. Retry. Replay.**
 
-An open-source webhook reliability and developer infrastructure platform built with FastAPI, PostgreSQL, Redis/ARQ, and Vue 3.
+An open-source webhook reliability and developer infrastructure platform built with FastAPI, PostgreSQL, Redis/ARQ, and Vue 3. 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0ea5e9.svg?style=for-the-badge)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776ab.svg?style=for-the-badge&logo=python&logoColor=white)](backend/pyproject.toml)
