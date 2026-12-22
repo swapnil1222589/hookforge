@@ -24,7 +24,7 @@ sdist/
 var/
 wheels/
 *.egg-info/
-.installed.cfg
+.installed.cfg 
 *.egg
 .pytest_cache/
 .ruff_cache/
