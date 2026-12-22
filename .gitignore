@@ -39,7 +39,7 @@ coverage.xml
 # Node / Frontend
 node_modules/
 frontend/dist/
-frontend/dist-ssr/
+frontend/dist-ssr/ 
 frontend/.vite/
 npm-debug.log*
 yarn-debug.log*
